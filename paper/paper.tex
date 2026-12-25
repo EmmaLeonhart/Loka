@@ -90,6 +90,12 @@
 \newunicodechar{⁹}{\textsuperscript{9}}
 \newunicodechar{⁻}{\textsuperscript{\ensuremath{-}}}
 
+% pandoc longtable + hyperref shim (unnumbered tables anchor on counter 'none').
+\makeatletter
+\@ifundefined{c@none}{\newcounter{none}}{}
+\makeatother
+\providecommand{\theHnone}{none.\arabic{none}}
+
 % pandoc emission shims:
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
